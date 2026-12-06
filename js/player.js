@@ -83,7 +83,7 @@
     const c = project[lang()] || project.en;
     $('vpCat').textContent = tr(window.WORK_CATS[project.cat]).toUpperCase();
     $('vpTitle').textContent = c.title;
-    $('vpClient').textContent = c.client;
+    $('vpClient').innerHTML = c.client + (window.creditLink ? window.creditLink(project) : '');
     $('vpCount').textContent = `${index + 1} / ${list.length}`;
     $('vpPrev').disabled = index === 0;
     $('vpNext').disabled = index === list.length - 1;

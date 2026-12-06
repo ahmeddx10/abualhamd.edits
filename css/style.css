@@ -5,11 +5,13 @@
 
 /* ── VARIABLES ─────────────────────────────────── */
 :root {
-  /* Brand: ABUALHAMD EDITS — orange #FCA037, burnt orange #AD4C0F, black, white */
-  --accent: #FCA037;
-  --accent-rgb: 252,160,55;
-  --accent2: #AD4C0F;
-  --accent-grad: linear-gradient(135deg, #FCA037 0%, #E07422 55%, #AD4C0F 100%);
+  /* Brand: ABUALHAMD EDITS — sampled from the logo: "EDITS" orange #F98416
+     (lettering runs #FA9D36 → #EC6E03), brush circle #AD4C10, black, white */
+  --accent: #F98416;
+  --accent-rgb: 249,132,22;
+  --accent-hover: #FF9A3C;
+  --accent2: #AD4C10;
+  --accent-grad: linear-gradient(135deg, #FA9D36 0%, #EC6E03 55%, #AD4C10 100%);
   --bg: #0A0908;
   --bg2: #110F0D;
   --bg3: #1A1714;
@@ -223,7 +225,7 @@ ul { list-style: none; }
   padding:14px 28px; border-radius:8px;
   transition: all var(--transition);
 }
-.btn-primary:hover { transform:translateY(-2px); background:#FFB255; box-shadow:0 8px 28px rgba(var(--accent-rgb),0.35); }
+.btn-primary:hover { transform:translateY(-2px); background:var(--accent-hover); box-shadow:0 8px 28px rgba(var(--accent-rgb),0.35); }
 .btn-ghost {
   display:inline-flex; align-items:center;
   background:transparent; color:var(--text);
@@ -609,6 +611,18 @@ section { padding: clamp(56px, 9vw, 100px) 0; }
 .work-info { position:absolute; left:0; right:0; bottom:0; z-index:2; padding:16px 18px; }
 .work-info h3 { font-family:var(--font-display); font-size:clamp(20px, 2vw, 26px); letter-spacing:1px; line-height:1.05; }
 .work-info p { font-size:12px; color:rgba(255,255,255,0.7); margin-top:4px; }
+.work-card { cursor:pointer; }
+/* "@creator" credit link next to a title (cards + player) */
+.work-credit {
+  display:inline-block; vertical-align:middle; margin-inline-start:6px;
+  font-family:var(--font-mono); font-size:11px; font-weight:400; letter-spacing:0.5px; line-height:1;
+  padding:4px 8px; border-radius:20px; white-space:nowrap;
+  color:var(--accent); background:rgba(0,0,0,0.55); border:1px solid rgba(var(--accent-rgb),0.45);
+  backdrop-filter:blur(6px); position:relative; z-index:3;
+  transition: background var(--transition), color var(--transition);
+}
+.work-credit:hover, .work-credit:focus-visible { background:var(--accent); color:#000; }
+.vp-client .work-credit { font-size:10px; padding:3px 7px; }
 .vp-open .custom-cursor { display:none; }
 html.vp-open, html.vp-open body { overflow:hidden; }
 

@@ -79,6 +79,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── PROJECTS GRID ───────────────────────────
   const WORK_CATS = { reels:'filter_reels', podcast:'filter_podcast', youtube:'filter_yt', story:'filter_story', color:'filter_color', showreel:'reel_title' };
   window.WORK_CATS = WORK_CATS;
+  // "@creator" link shown next to a title when the footage belongs to someone else
+  const creditLink = p => p.credit
+    ? ` <a class="work-credit" href="${p.credit.url}" target="_blank" rel="noopener" dir="ltr">${p.credit.handle}</a>`
+    : '';
+  window.creditLink = creditLink;
   let currentFilter = 'all';
   function renderProjects(filter = currentFilter) {
     currentFilter = filter;
@@ -93,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const c = p[lang] || p.en;
       const base = `assets/work/${p.slug}`;
       return `
-      <button class="work-card${p.v ? ' is-vertical' : ''}" data-slug="${p.slug}" aria-label="${c.title} — ${c.client}">
+      <div class="work-card${p.v ? ' is-vertical' : ''}" data-slug="${p.slug}" role="button" tabindex="0" aria-label="${c.title} — ${c.client}">
         <div class="work-media">
           <img src="${base}/poster.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"/>
           <video muted loop playsinline preload="none" data-src="${base}/preview.mp4"></video>
@@ -101,19 +106,21 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="work-dur mono">${fmt(p.dur)}</span>
           <span class="work-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
           <div class="work-info">
-            <h3>${c.title}</h3>
+            <h3>${c.title}${creditLink(p)}</h3>
             <p>${c.client}</p>
           </div>
         </div>
-      </button>
+      </div>
     `;
     }).join('');
 
     grid.querySelectorAll('.work-card').forEach((card, i) => {
       card.style.animationDelay = `${Math.min(i, 8) * 0.06}s`;
       card.classList.add('card-enter');
-      card.addEventListener('click', () => {
-        window.VP && window.VP.open(card.dataset.slug, filtered.map(p => p.slug));
+      const open = () => window.VP && window.VP.open(card.dataset.slug, filtered.map(p => p.slug));
+      card.addEventListener('click', e => { if (!e.target.closest('.work-credit')) open(); });
+      card.addEventListener('keydown', e => {
+        if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(); }
       });
     });
     bindPreviews(grid);
